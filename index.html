@@ -7,7 +7,8 @@
 <meta name="description" content="Salão de beleza, estética, pilates e fisioterapia em um só endereço no Tatuapé. Agende pelo WhatsApp.">
 <meta name="theme-color" content="#3d0712">
 <meta property="og:title" content="Instituto Michelle Pereira">
-<meta property="og:image" content="https://ameliacvps.github.io/previa-instituto-michelle-pereira/img/og.jpg">
+<meta property="og:image" content="https://institutomichellepereira.com.br/img/og.jpg">
+<link rel="canonical" href="https://institutomichellepereira.com.br/">
 <link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preload" as="image" href="img/brasao.webp">
 <meta property="og:description" content="Salão · Estética · Pilates · Fisioterapia, em um só endereço no Tatuapé.">
@@ -34,9 +35,12 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
 em,.ital{font-family:var(--corm);font-style:italic;font-weight:500}
 .ouro-txt{background:linear-gradient(100deg,var(--ouro-esc),var(--ouro-cl) 45%,var(--ouro) 60%,var(--ouro-cl));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* ---------- aviso de prévia ---------- */
-.previa{position:relative;z-index:60;background:var(--tinta);color:var(--mut);font-size:.74rem;text-align:center;padding:7px 14px;letter-spacing:.02em}
-.previa b{color:var(--ouro-cl);font-weight:600}
+/* ---------- crédito do criador ---------- */
+.credito{background:linear-gradient(180deg,var(--vinho),var(--tinta));border-top:1px solid rgba(201,160,74,.25);padding:44px 0;text-align:center}
+.credito p{margin:0 auto 18px;max-width:520px;color:var(--mut);font-size:.95rem}
+.credito strong{font-family:var(--cinzel);letter-spacing:.12em;color:var(--ouro-cl);font-weight:600}
+.credito a.btn-credito{display:inline-block;padding:11px 24px;border-radius:99px;border:1px solid var(--ouro);color:var(--ouro-cl);font-size:.85rem;letter-spacing:.06em;transition:background .3s,color .3s}
+.credito a.btn-credito:hover{background:var(--ouro);color:var(--tinta)}
 
 /* ---------- abertura: monograma se desenha e a cortina sobe ---------- */
 .abertura{position:fixed;inset:0;z-index:100;background:var(--vinho);display:grid;place-items:center;pointer-events:none}
@@ -128,7 +132,7 @@ html:not(.anim) .abertura{display:none}
 .visor .seta{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:8px solid var(--ouro-cl);animation:pisca 1.2s ease-in-out infinite}
 @keyframes pisca{50%{opacity:.25}}
 .visor .digito{display:inline-block;min-width:1.2em;text-align:center;font-size:1.05rem}
-@media(max-width:600px){.previa{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.68rem}.selo{display:none}}
+@media(max-width:600px){.selo{display:none}}
 @media(max-width:820px) and (max-height:820px){.andar p{display:none}}
 @media(max-width:820px){
   .andar{grid-template-columns:1fr;grid-template-rows:30% 70%}
@@ -183,9 +187,26 @@ html:not(.anim) .abertura{display:none}
 .passo p{margin:8px 0 0;opacity:.8;max-width:52ch}
 @media(max-width:600px){.passo{grid-template-columns:1fr;min-height:0}}
 
+/* ---------- fotos reais ---------- */
+.arte .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arte:has(.foto)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,7,12,.05) 40%,rgba(28,7,12,.7));pointer-events:none}
+.arte:has(.foto) svg{opacity:.35}
+.arte .num{z-index:2}
+.cartao .foto{margin:-28px -24px 20px;aspect-ratio:4/3;overflow:hidden;border-radius:22px 22px 0 0}
+.cartao .foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cartao:hover .foto img{transform:scale(1.06)}
+.galeria{background:var(--tinta);color:var(--txt);padding:clamp(80px,11vw,130px) 0}
+.galeria h2{font-family:var(--cinzel);font-size:clamp(2rem,5vw,3.6rem);margin:14px 0 12px}
+.galeria .sub{color:var(--mut);max-width:52ch;margin:0 0 40px}
+.mosaico{columns:3 240px;column-gap:14px}
+.mosaico figure{break-inside:avoid;margin:0 0 14px;border-radius:18px;overflow:hidden;position:relative;background:var(--vinho)}
+.mosaico img,.mosaico video{width:100%;display:block}
+.mosaico figcaption{position:absolute;left:12px;bottom:12px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-cl);background:rgba(28,7,12,.65);padding:6px 11px;border-radius:99px}
+.bloco .fachada{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-bottom:18px;display:block}
+
 /* ---------- endereço ---------- */
 .onde-fica{background:var(--creme);color:var(--tinta);padding:70px 0 120px}
-.onde-grade{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.onde-grade{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
 .bloco{border-radius:24px;padding:34px;background:#fffaf3;border:1px solid rgba(156,116,41,.22)}
 .bloco h3{font-family:var(--cinzel);font-size:1.6rem;margin:12px 0 10px}
 .bloco p{color:#5f4a44;margin:0 0 18px}
@@ -222,7 +243,6 @@ footer a{color:var(--ouro-cl)}
 </head>
 <body>
 
-<div class="previa">Prévia de demonstração feita para o <b>Instituto Michelle Pereira</b> · textos e cores podem ser ajustados</div>
 
 <!-- abertura: monograma MP com coroa se desenhando -->
 <div class="abertura" aria-hidden="true">
@@ -278,6 +298,7 @@ footer a{color:var(--ouro-cl)}
         <div class="visor" aria-hidden="true"><i class="seta"></i><span>Andar</span><span class="digito" id="digito">T</span></div>
         <article class="andar a0" aria-label="Térreo: salão de beleza e estética">
           <div class="arte arte-salao">
+            <img class="foto" src="img/andar-terreo.webp" alt="Salão do térreo com espelhos iluminados e cadeiras vinho" loading="lazy">
             <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#efd393" stroke-width="1.2" opacity=".75">
               <g class="flutua"><circle cx="200" cy="170" r="92"/><circle cx="200" cy="170" r="70" stroke-dasharray="2 6"/>
               <path d="M150 260 C170 220 230 220 250 260"/><path d="M168 120 C190 100 214 104 232 124 C246 140 244 168 226 182"/>
@@ -295,6 +316,7 @@ footer a{color:var(--ouro-cl)}
         </article>
         <article class="andar a1" aria-label="1º andar: pilates e fisioterapia">
           <div class="arte arte-pilates">
+            <img class="foto" src="img/andar-pilates.webp" alt="Aula de pilates no 1º andar" loading="lazy">
             <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#efd393" stroke-width="1.2" opacity=".75">
               <g class="flutua"><path d="M60 300 H340"/><path d="M80 300 V250 H320 V300"/><circle cx="110" cy="250" r="10"/><circle cx="290" cy="250" r="10"/>
               <path d="M120 236 C160 140 240 140 280 236"/><path d="M140 236 C172 166 228 166 260 236" stroke-dasharray="2 6"/><path d="M160 236 C184 190 216 190 240 236"/>
@@ -322,18 +344,40 @@ footer a{color:var(--ouro-cl)}
     <span class="eyebrow" data-entra>Serviços</span>
     <h2 data-entra data-palavras>Escolha o seu <em>momento.</em></h2>
     <div class="grade" data-entra data-escada>
-      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
-        <h3>Cabelo</h3><div class="onde">Térreo</div>
+      <article class="cartao"><div class="foto"><img src="img/serv-cabelo.webp" alt="Cabelo liso e brilhante feito no instituto" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+                <h3>Cabelo</h3><div class="onde">Térreo</div>
         <ul><li><span>Corte</span><span>com hora marcada</span></li><li><span>Escova</span><span>modelada</span></li><li><span>Luzes e coloração</span><span>sob avaliação</span></li><li><span>Progressiva</span><span>sem formol</span></li><li><span>Selagem e trança</span><span>sob consulta</span></li></ul></article>
-      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6v4a3 3 0 0 1-6 0z"/><path d="M8 11h8l-1 10H9z"/></svg></div>
-        <h3>Unhas</h3><div class="onde">Térreo</div>
+      <article class="cartao"><div class="foto"><img src="img/serv-unhas.webp" alt="Unhas em gel com arte à mão livre" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6v4a3 3 0 0 1-6 0z"/><path d="M8 11h8l-1 10H9z"/></svg></div>
+                <h3>Unhas</h3><div class="onde">Térreo</div>
         <ul><li><span>Esmaltação em gel</span><span>dura mais</span></li><li><span>Gel na tips</span><span>alongamento</span></li><li><span>Fibra de vidro</span><span>natural</span></li><li><span>Banho de gel</span><span>proteção</span></li><li><span>Arte à mão livre</span><span>exclusiva</span></li></ul></article>
-      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg></div>
-        <h3>Estética</h3><div class="onde">Térreo</div>
+      <article class="cartao"><div class="foto"><img src="img/serv-estetica.webp" alt="Procedimento de estética no instituto" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg></div>
+                <h3>Estética</h3><div class="onde">Térreo</div>
         <ul><li><span>Preenchimento labial</span><span>natural</span></li><li><span>Toxina botulínica</span><span>face</span></li><li><span>Massagem</span><span>quick</span></li><li><span>Avaliação</span><span>personalizada</span></li></ul></article>
-      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 6M12 13l4 6M7 10h10"/></svg></div>
-        <h3>Corpo</h3><div class="onde">1º andar</div>
+      <article class="cartao"><div class="foto"><img src="img/serv-corpo.webp" alt="Pilates no 1º andar" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 6M12 13l4 6M7 10h10"/></svg></div>
+                <h3>Corpo</h3><div class="onde">1º andar</div>
         <ul><li><span>Pilates</span><span>turmas pequenas</span></li><li><span>Fisioterapia</span><span>individual</span></li><li><span>Reabilitação</span><span>pós-lesão</span></li><li><span>Postura</span><span>e mobilidade</span></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <span class="eyebrow" data-entra>O espaço</span>
+    <h2 data-entra data-palavras>Veja de <em class="ouro-txt">perto.</em></h2>
+    <p class="sub" data-entra>Fotos reais do instituto e de trabalhos feitos aqui, do térreo ao 1º andar.</p>
+    <div class="mosaico">
+      <figure><img src="img/gal-fachada.webp" alt="Fachada do Instituto Michelle Pereira na Rua Cantagalo" loading="lazy"><figcaption>Fachada</figcaption></figure>
+      <figure><video src="img/tour.mp4" poster="img/tour-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Tour pela entrada do instituto"></video><figcaption>Tour</figcaption></figure>
+      <figure><img src="img/gal-salao.webp" alt="Salão de beleza no térreo" loading="lazy"><figcaption>Salão</figcaption></figure>
+      <figure><img src="img/gal-unhas-1.webp" alt="Unhas francesinhas com arte" loading="lazy"><figcaption>Unhas</figcaption></figure>
+      <figure><img src="img/gal-espaco-unhas.webp" alt="Espaço de unhas no térreo" loading="lazy"><figcaption>Espaço</figcaption></figure>
+      <figure><img src="img/gal-estetica.webp" alt="Procedimento facial" loading="lazy"><figcaption>Estética</figcaption></figure>
+      <figure><img src="img/gal-unhas-2.webp" alt="Unhas vermelhas em gel" loading="lazy"><figcaption>Unhas</figcaption></figure>
+      <figure><img src="img/gal-pilates.webp" alt="Pilates no 1º andar" loading="lazy"><figcaption>Pilates</figcaption></figure>
+      <figure><img src="img/gal-cabelo.webp" alt="Cabelo liso" loading="lazy"><figcaption>Cabelo</figcaption></figure>
+      <figure><img src="img/gal-unhas-3.webp" alt="Unhas amendoadas com efeito perolado" loading="lazy"><figcaption>Unhas</figcaption></figure>
+      <figure><img src="img/gal-unhas-5.webp" alt="Unhas vinho" loading="lazy"><figcaption>Unhas</figcaption></figure>
+      <figure><img src="img/gal-unhas-4.webp" alt="Unhas com dourado" loading="lazy"><figcaption>Unhas</figcaption></figure>
     </div>
   </div>
 </section>
@@ -366,7 +410,7 @@ footer a{color:var(--ouro-cl)}
 
 <section class="onde-fica">
   <div class="wrap onde-grade">
-    <div class="bloco" data-entra><span class="eyebrow">Onde fica</span><h3>Rua Cantagalo, 399</h3><p>Vila Gomes Cardim · Tatuapé, São Paulo – SP, 03319-000. Térreo: salão e estética. 1º andar: pilates e fisioterapia.</p>
+    <div class="bloco" data-entra><img class="fachada" src="img/gal-fachada.webp" alt="Fachada vermelha do instituto, número 399" loading="lazy"><span class="eyebrow">Onde fica</span><h3>Rua Cantagalo, 399</h3><p>Vila Gomes Cardim · Tatuapé, São Paulo – SP, 03319-000. Aberto das 10h às 19h. Térreo: salão e estética. 1º andar: pilates e fisioterapia.</p>
       <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Cantagalo+399+Vila+Gomes+Cardim+S%C3%A3o+Paulo+03319-000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Ver no mapa</a></div></div>
     <div class="bloco escuro" data-entra><span class="eyebrow">Fale com a gente</span><h3>Agende seu horário</h3><p>WhatsApp (11) 92642-5056 · Instagram @inst.michellepereira</p>
       <div class="links"><a data-zap href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>WhatsApp</a>
@@ -385,7 +429,11 @@ footer a{color:var(--ouro-cl)}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Instituto Michelle Pereira · Saúde Integrativa & Bem-estar</span><span>Prévia criada por <a href="https://ameliacvps.github.io/marcos-sites/" target="_blank" rel="noopener">Marcos · sites</a></span></div></footer>
+<section class="credito" aria-label="Criador do site"><div class="wrap">
+<p>Site criado por <strong>Marcos</strong>.<br>Gostou? Também faço sites que trazem clientes para salões, clínicas e outros negócios.</p>
+<a class="btn-credito" href="https://ameliacvps.github.io/marcos-sites/" target="_blank" rel="noopener">Ver meu portfólio →</a>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Instituto Michelle Pereira · Saúde Integrativa & Bem-estar</span><span>Feito por <a href="https://ameliacvps.github.io/marcos-sites/" target="_blank" rel="noopener">Marcos · sites</a></span></div></footer>
 <a class="zap oculto" data-zap href="#" aria-label="Agendar pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
